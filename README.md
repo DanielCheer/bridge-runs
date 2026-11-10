@@ -12,7 +12,7 @@ night, a council votes on newcomers, and a door screen shows who's in. I (Daniel
 between July and September 2026 with Claude Code: the AI wrote nearly all of the code, and I
 directed it, set the rules it had to follow, reviewed the plans and diffs, and tested everything on
 real phones. It works and was production-ready, but the church chose to stay on its existing system
-(Church Center), so the app is retired from production and lives on as a demo.
+(Church Center), so the app lives on as a demo.
 
 ## Try the live demo
 
@@ -203,7 +203,7 @@ No payment data, location, trackers or passwords. Usage statistics are aggregate
 
 ## Deployment
 
-In production the app ran on a Windows PC behind **Tailscale Funnel** (public HTTPS without port
+The app was deployed on a Windows PC behind **Tailscale Funnel** (public HTTPS without port
 forwarding), supervised by the scripts in [`ops/windows/`](ops/windows/): a logon task, a launcher
 that restarts the process when it exits, and a watchdog that restarts the launcher if `/healthz`
 dies. Encrypted snapshots were mirrored to an off-site folder. The demo runs the same way on another
@@ -211,7 +211,7 @@ port, or from the `Dockerfile`.
 
 ## Releases
 
-Each production deploy was tagged once it was verified: 42 release tags, listed with their
+Each deploy was tagged once it was verified: 42 release tags, listed with their
 summaries in [RELEASES.md](RELEASES.md). Rolling back meant checking out a tag and restarting.
 
 ## Limitations and what I'd do next

@@ -1,6 +1,6 @@
 # Releases
 
-Every production deploy got a row here and an annotated git tag (`rel-YYYYMMDD-HHMM`), written by
+Every deploy got a row here and an annotated git tag (`rel-YYYYMMDD-HHMM`), written by
 [`scripts/release.sh "summary"`](scripts/release.sh) once the deploy was verified. **Reverting** =
 `git checkout <tag>` (the launcher boots the working tree, so checking out a tag and restarting IS
 the rollback), plus, if data must roll back too,
@@ -11,8 +11,8 @@ rollbacks want old code with current data.
 The summaries cite the checks run at the time ("suites", "board", "CDP", "harness"). Those ran in a
 private test harness against copies of real data. The public equivalents are the suites in
 [`test/`](test/) (`npm test`, see [docs/TESTING.md](docs/TESTING.md)), which boot the real server
-on a fictional world, and the tools in [`scripts/`](scripts/). The app was retired from production
-after the newest tag (the top row); it now runs only as the demo ([docs/DEMO.md](docs/DEMO.md)).
+on a fictional world, and the tools in [`scripts/`](scripts/). Deploys stopped
+after the newest tag (the top row); the app now runs only as the demo ([docs/DEMO.md](docs/DEMO.md)).
 
 Rows before this file existed were backfilled from git history.
 
