@@ -151,6 +151,12 @@ from taking the last seat.
   timers) runs in callbacks Express can't catch; for a single-process club app, staying up for the
   rest of the run night beats crashing mid-check-in. Route errors are answered by the terminal error
   handler.
+- **`overrides.minimatch` in `package.json`.** WORKAROUND for
+  [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249): the fix only exists in
+  minimatch 11, but `eslint` 10 and `@typescript-eslint/typescript-estree` (via `madge`) still ask
+  for `^10.2`, so Dependabot can't update it on its own. The override forces 11 for these dev-only
+  tools (lint, cycle check); lint output and the test suite are unchanged with it. Remove it once both
+  packages accept minimatch 11 (`npm ls minimatch` then shows no override needed).
 
 ## Known gaps
 
